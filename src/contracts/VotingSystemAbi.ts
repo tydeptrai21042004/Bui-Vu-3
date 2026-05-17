@@ -1,0 +1,20 @@
+export const VOTING_SYSTEM_ABI = [
+  "function owner() view returns (address)",
+  "function getProposalCount() view returns (uint256)",
+  "function createProposal(string title,string metadataURI,string category,string[] options,uint64 endTime,uint64 quorum) returns (uint256)",
+  "function vote(uint256 proposalId,uint256 optionIndex)",
+  "function closeProposal(uint256 proposalId)",
+  "function cancelProposal(uint256 proposalId,string reason)",
+  "function updateMetadataURI(uint256 proposalId,string metadataURI)",
+  "function getProposal(uint256 proposalId) view returns (string title,string metadataURI,string category,address creator,uint64 startTime,uint64 endTime,uint64 quorum,uint8 status,uint256 totalVotes)",
+  "function getOptions(uint256 proposalId) view returns (string[])",
+  "function getVoteCounts(uint256 proposalId) view returns (uint256[])",
+  "function hasVoted(uint256 proposalId,address voter) view returns (bool)",
+  "function isOpen(uint256 proposalId) view returns (bool)",
+  "function getWinner(uint256 proposalId) view returns (uint256 winningOption,uint256 winningVotes,bool tie)",
+  "event ProposalCreated(uint256 indexed proposalId,string title,string category,address indexed creator,uint64 endTime,uint64 quorum)",
+  "event VoteCast(uint256 indexed proposalId,address indexed voter,uint256 indexed optionIndex,uint256 newVoteCount)",
+  "event ProposalClosed(uint256 indexed proposalId,uint256 winningOption,uint256 winningVotes,bool tie)",
+  "event ProposalCancelled(uint256 indexed proposalId,string reason)",
+  "event MetadataUpdated(uint256 indexed proposalId,string metadataURI)"
+] as const;
