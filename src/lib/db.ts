@@ -1,13 +1,22 @@
-import { neon } from "@neondatabase/serverless";
+import postgres from "postgres";
 
-type SQL = ReturnType<typeof neon>;
+type SQL = ReturnType<typeof postgres>;
 let sqlClient: SQL | null = null;
 
 export function getSql() {
   if (!process.env.POSTGRES_URL) {
-    throw new Error("Missing POSTGRES_URL. Add Neon/Postgres from Vercel Marketplace and set env vars.");
+    throw new Error("Missing POSTGRES_URL. Set it to a local PostgreSQL URL or Neon/Postgres URL.");
   }
-  if (!sqlClient) sqlClient = neon(process.env.POSTGRES_URL);
+
+  if (!sqlClient) {
+    const isLocal = process.env.POSTGRES_URL.includes("localhost") || process.env.POSTGRES_URL.includes("127.0.0.1");
+    sqlClient = postgres(process.env.POSTGRES_URL, {
+      ssl: isLocal ? false : "require",
+      max: 5,
+      idle_timeout: 20,
+      connect_timeout: 20
+    });
+  }
   return sqlClient;
 }
 

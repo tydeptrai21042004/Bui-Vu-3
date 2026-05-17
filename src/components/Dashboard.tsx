@@ -102,6 +102,20 @@ export default function Dashboard() {
 
   async function createProposal(draft: ProposalDraft) {
     try {
+      draft = {
+        ...draft,
+        title: draft.title.trim(),
+        description: draft.description.trim(),
+        category: draft.category.trim(),
+        options: draft.options.map((o) => o.trim()).filter(Boolean)
+      };
+
+      if (draft.title.length < 3) throw new Error("Title must have at least 3 characters.");
+      if (draft.description.length < 10) throw new Error("Description must have at least 10 characters.");
+      if (draft.category.length < 2) throw new Error("Category must have at least 2 characters.");
+      if (draft.options.length < 2) throw new Error("You need at least 2 non-empty options.");
+      if (draft.hours < 1) throw new Error("Duration must be at least 1 hour.");
+
       let activeAccount = account;
       if (!activeAccount) {
         activeAccount = await connectWallet();

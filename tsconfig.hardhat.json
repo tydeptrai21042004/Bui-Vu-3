@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "types": ["node", "mocha", "chai"],
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": false,
+    "noEmit": true
+  },
+  "include": [
+    "hardhat.config.ts",
+    "contracts/**/*.sol",
+    "scripts/**/*.ts",
+    "test/**/*.ts"
+  ]
+}

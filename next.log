@@ -1,0 +1,90 @@
+
+> votechain-vercel-pro@2.0.0 dev
+> next dev --hostname 0.0.0.0 --port 3003
+
+   ▲ Next.js 15.5.18
+   - Local:        http://localhost:3003
+   - Network:      http://0.0.0.0:3003
+   - Environments: .env.local
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+ ✓ Starting...
+ ✓ Ready in 33.3s
+ ○ Compiling / ...
+ ✓ Compiled / in 4.3s (912 modules)
+ GET / 200 in 3478ms
+ GET / 200 in 387ms
+ GET / 200 in 159ms
+ ⚠ Cross origin request detected from excitement-actually-caroline-tucson.trycloudflare.com to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ ○ Compiling /api/proposals ...
+ ✓ Compiled /api/proposals in 2.7s (961 modules)
+ GET /api/analytics 200 in 4416ms
+ GET /api/transactions 200 in 4428ms
+ GET /api/proposals 200 in 4364ms
+ GET / 200 in 960ms
+ GET /api/transactions 200 in 115ms
+ GET /api/analytics 200 in 180ms
+ GET /api/proposals 200 in 185ms
+ GET /api/transactions 200 in 86ms
+ GET /api/analytics 200 in 124ms
+ GET /api/proposals 200 in 151ms
+ POST /api/transactions 201 in 94ms
+ GET /api/analytics 200 in 125ms
+ GET /api/proposals 200 in 162ms
+ GET /api/transactions 200 in 211ms
+ POST /api/proposals 201 in 90ms
+ POST /api/transactions 201 in 92ms
+ GET /api/proposals 200 in 79ms
+ GET /api/transactions 200 in 104ms
+ GET /api/analytics 200 in 133ms
+ GET / 200 in 186ms
+ GET /api/analytics 200 in 225ms
+ GET /api/transactions 200 in 228ms
+ GET /api/proposals 200 in 236ms
+ GET /api/analytics 200 in 92ms
+ GET /api/transactions 200 in 127ms
+ GET /api/proposals 200 in 162ms
+ ○ Compiling /api/auth/nonce ...
+ ✓ Compiled /api/auth/nonce in 1530ms (1057 modules)
+ POST /api/auth/nonce 200 in 2437ms
+ ○ Compiling /api/auth/verify ...
+ ✓ Compiled /api/auth/verify in 1363ms (1227 modules)
+ POST /api/auth/verify 200 in 2523ms
+ POST /api/transactions 201 in 185ms
+ GET /api/transactions 200 in 110ms
+ GET /api/proposals 200 in 417ms
+ GET /api/analytics 200 in 429ms
+ POST /api/proposals 201 in 97ms
+ POST /api/transactions 201 in 114ms
+ GET /api/analytics 200 in 124ms
+ GET /api/transactions 200 in 189ms
+ GET /api/proposals 200 in 192ms
+ POST /api/transactions 201 in 106ms
+ GET /api/proposals 200 in 114ms
+ GET /api/transactions 200 in 154ms
+ GET /api/analytics 200 in 192ms
+ ○ Compiling /api/proposals/[id] ...
+ ✓ Compiled /api/proposals/[id] in 3.6s (1229 modules)
+ GET /api/analytics 200 in 335ms
+ GET /api/transactions 200 in 338ms
+ GET /api/proposals 200 in 353ms
+ GET /api/proposals 200 in 114ms
+ GET /api/transactions 200 in 170ms
+ GET /api/analytics 200 in 203ms
+ GET / 200 in 617ms
+ PATCH /api/proposals/0 200 in 17067ms
+SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at PATCH (src/app/api/proposals/[id]/route.ts:17:50)
+  15 | export async function PATCH(request: NextRequest, context: { params: Promise<{ id: string }> }) {
+  16 |   const { id } = await context.params;
+> 17 |   const parsed = patchSchema.parse(await request.json());
+     |                                                  ^
+  18 |   const sql = getSql();
+  19 |   const rows = await sql`UPDATE proposals SET status=COALESCE(${parsed.status || null}, status), description=COALESCE(${parsed.description || null}, description), updated_at=NOW() WHERE contract_proposal_id=${Number(id)} RETURNING *`;
+  20 |   if (!rows.length) return NextResponse.json({ error: "Proposal not found" }, { status: 404 });
+ GET /api/proposals 200 in 144ms
+ GET /api/analytics 200 in 190ms
+ GET /api/transactions 200 in 220ms
